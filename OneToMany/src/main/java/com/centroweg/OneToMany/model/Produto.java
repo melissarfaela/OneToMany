@@ -9,26 +9,25 @@ import lombok.Setter;
 @Entity
 @AllArgsConstructor
 @NoArgsConstructor
-@Getter
 @Setter
-public class Pedido {
+@Getter
+public class Produto {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
-    private int quantidade ;
+    @Column(nullable = false, name = "nome_produto")
+    private String nomeProduto;
 
     @Column(nullable = false)
     private double preco;
 
     @ManyToOne
-    private Cliente cliente;
+    private Categoria categoria;
 
-    public Pedido(int quantidade, double preco, Cliente cliente) {
-        this.quantidade = quantidade;
+    public Produto(String nomeProduto, double preco, Categoria categoria) {
+        this.nomeProduto = nomeProduto;
         this.preco = preco;
-        this.cliente = cliente;
+        this.categoria = categoria;
     }
 }
