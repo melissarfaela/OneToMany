@@ -2,9 +2,9 @@ package com.centroweg.OneToMany.dto.curso;
 
 import jakarta.validation.constraints.NotBlank;
 
-public record CursoRequisicao(
+public record TarefaRequisicao(
         @NotBlank
-        String nomeCurso,
-        Long idProfessor
+        String objetivo,
+        Long idProjeto
 ) {
 }

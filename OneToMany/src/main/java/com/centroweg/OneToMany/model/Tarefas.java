@@ -6,27 +6,25 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.util.List;
-
 @Entity
 @AllArgsConstructor
 @NoArgsConstructor
 @Setter
 @Getter
-public class Curso {
+public class Tarefas {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, name = "nome_curso")
-    private String nomeCurso;
+    @Column(nullable = false)
+    private String objetivo;
 
     @ManyToOne
-    private Professor professor;
+    private Projeto projeto;
 
-    public Curso(String nomeCurso, Professor professor) {
-        this.nomeCurso = nomeCurso;
-        this.professor = professor;
+    public Tarefas(String objetivo, Projeto projeto) {
+        this.objetivo = objetivo;
+        this.projeto = projeto;
     }
 }

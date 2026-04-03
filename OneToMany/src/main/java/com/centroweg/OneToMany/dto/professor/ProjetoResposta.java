@@ -1,7 +1,7 @@
 package com.centroweg.OneToMany.dto.professor;
 
-public record ProfessorResposta(
+public record ProjetoResposta(
         Long id,
-        String nomeProfessor
+        String nomeProjeto
 ) {
 }

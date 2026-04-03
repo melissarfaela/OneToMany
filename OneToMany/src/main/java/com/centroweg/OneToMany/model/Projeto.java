@@ -13,19 +13,19 @@ import java.util.List;
 @NoArgsConstructor
 @Setter
 @Getter
-public class Professor {
+public class Projeto {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, name = "nome_professor")
-    private String nomeProfessor;
+    @Column(nullable = false, name = "nome_projeto")
+    private String nomeProjeto;
 
-    @OneToMany(mappedBy = "professor")
-    private List<Curso> cursos;
+    @OneToMany(mappedBy = "projeto")
+    private List<Tarefas> tarefas;
 
-    public Professor(String nomeProfessor) {
-        this.nomeProfessor = nomeProfessor;
+    public Projeto(String nomeProjeto) {
+        this.nomeProjeto = nomeProjeto;
     }
 }
